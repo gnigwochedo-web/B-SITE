@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102A43">
+  <meta name="description" content="B-SITE — Build-Student, Innovation, Technology and Country. Empowering students through opportunity, technology, and educational support.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <title>B-SITE — Build Students. Build Innovation. Build the Country.</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --forest: #102A43;
+      --forest-soft: #183b59;
+      --lime: #2F9B57;
+      --cream: #F7FAFC;
+      --paper: #FFFFFF;
+      --ink: #102A43;
+      --muted: #607181;
+      --orange: #F0B44C;
+      --line: rgba(16, 42, 67, .14);
+      --display: "Poppins", sans-serif;
+      --body: "Inter", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: var(--body);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .wrap { width: min(1180px, calc(100% - 48px)); margin-inline: auto; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { width: 7px; height: 7px; border-radius: 50%; background: var(--orange); content: ""; }
+
+    .topline {
+      padding: 10px 20px;
+      background: var(--orange);
+      color: var(--forest);
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .08em;
+    }
+    .topline span { margin-left: 8px; font-weight: 500; letter-spacing: 0; }
+    .header {
+      position: absolute;
+      z-index: 5;
+      top: 39px;
+      left: 0;
+      width: 100%;
+      color: white;
+    }
+    .nav {
+      height: 84px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255,255,255,.2);
+    }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font: 800 24px var(--display); letter-spacing: -.08em; }
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255,255,255,.65);
+      border-radius: 7px;
+      background: var(--lime);
+      color: white;
+      font: 800 17px var(--display);
+      letter-spacing: -.05em;
+    }
+    .nav-links { display: flex; align-items: center; gap: 34px; font-size: 13px; font-weight: 500; color: rgba(255,255,255,.82); }
+    .nav-links a:hover { color: var(--orange); }
+    .nav-cta {
+      padding: 12px 19px;
+      border: 1px solid rgba(255,255,255,.6);
+      border-radius: 99px;
+      color: white;
+      font-size: 12px;
+      font-weight: 700;
+      transition: background .2s, color .2s;
+    }
+    .nav-cta:hover { background: white; color: var(--forest); }
+    .menu-toggle { display: none; }
+
+    .hero {
+      position: relative;
+      min-height: 730px;
+      overflow: hidden;
+      background: var(--forest);
+      color: white;
+    }
+    .hero::before {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 78% 48%, rgba(47,155,87,.25), transparent 42%),
+        radial-gradient(ellipse at 91% 13%, rgba(240,180,76,.16), transparent 34%),
+        linear-gradient(108deg, #102A43 8%, rgba(16,42,67,.96) 48%, rgba(16,42,67,.8) 100%);
+      content: "";
+    }
+    .hero-pattern {
+      position: absolute;
+      inset: 0 auto 0 54%;
+      width: 46%;
+      opacity: .14;
+      background-image: repeating-linear-gradient(45deg, transparent 0 30px, rgba(240,180,76,.32) 31px 32px, transparent 33px 61px);
+      mask-image: linear-gradient(90deg, transparent, black);
+      pointer-events: none;
+    }
+    .hero-art {
+      position: absolute;
+      top: 52%;
+      right: max(45px, calc((100vw - 1180px) / 2 + 28px));
+      width: min(38vw, 430px);
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(240,180,76,.4);
+      border-radius: 50%;
+      background:
+        radial-gradient(circle, rgba(47,155,87,.42) 0 9%, transparent 9.5% 25%, rgba(240,180,76,.14) 25.5% 26%, transparent 26.5%),
+        repeating-radial-gradient(circle, transparent 0 34px, rgba(255,255,255,.14) 35px 36px, transparent 37px 60px);
+      opacity: .78;
+      transform: translateY(-42%);
+      pointer-events: none;
+    }
+    .hero-art::before, .hero-art::after {
+      position: absolute;
+      inset: 16%;
+      border: 1px solid rgba(240,180,76,.35);
+      border-radius: 50%;
+      content: "";
+    }
+    .hero-art::after { inset: 29%; border-color: rgba(255,255,255,.28); transform: rotate(45deg); }
+    .hero-art span { color: white; font: 800 29px var(--display); letter-spacing: -.08em; }
+    .hero-content { position: relative; z-index: 1; padding-top: 205px; padding-bottom: 90px; }
+    .hero .eyebrow { color: var(--orange); }
+    .hero h1 {
+      max-width: 700px;
+      margin: 26px 0 20px;
+      font: 600 clamp(54px, 7.4vw, 94px)/.99 var(--display);
+      letter-spacing: -.075em;
+    }
+    .hero h1 em { color: var(--orange); font-style: normal; }
+    .hero-copy { max-width: 470px; margin: 0; color: rgba(255,255,255,.77); font-size: 16px; line-height: 1.75; }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 32px; }
+    .button {
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 0 20px;
+      border: 1px solid transparent;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 700;
+      transition: transform .2s, background .2s;
+    }
+    .button:hover { transform: translateY(-2px); }
+    .button-lime { background: var(--orange); color: var(--forest); }
+    .button-lime:hover { background: #FFD47A; }
+    .button-ghost { border-color: rgba(255,255,255,.45); color: white; }
+    .button-ghost:hover { background: rgba(255,255,255,.1); }
+    .arrow { font-size: 17px; line-height: 0; }
+    .hero-note {
+      position: absolute;
+      right: max(24px, calc((100vw - 1180px) / 2));
+      bottom: 76px;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: rgba(255,255,255,.8);
+      font-size: 11px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .note-line { width: 36px; height: 1px; background: var(--lime); }
+    .hero-index { position: absolute; right: 24px; top: 50%; writing-mode: vertical-rl; color: rgba(255,255,255,.55); font-size: 10px; letter-spacing: .18em; }
+
+    .ticker { overflow: hidden; background: var(--orange); }
+    .ticker-inner {
+      min-height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 18px 34px;
+      color: var(--forest);
+      font: 700 11px var(--display);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .ticker-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--lime); }
+
+    .intro { padding: 110px 0 104px; }
+    .intro-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: end; }
+    .intro h2, .section-heading h2 {
+      margin: 18px 0 0;
+      font: 600 clamp(38px, 5vw, 58px)/1.08 var(--display);
+      letter-spacing: -.065em;
+    }
+    .intro h2 span { color: #78886d; }
+    .intro-copy { max-width: 430px; margin: 0 0 4px; color: var(--muted); font-size: 15px; line-height: 1.85; }
+    .intro-copy strong { color: var(--ink); font-weight: 700; }
+
+    .pathways { padding: 0 0 112px; }
+    .section-heading { display: flex; justify-content: space-between; align-items: end; margin-bottom: 35px; }
+    .section-heading h2 { max-width: 570px; font-size: clamp(36px, 4vw, 48px); }
+    .section-heading p { max-width: 300px; margin: 0 0 5px; color: var(--muted); font-size: 13px; line-height: 1.7; }
+    .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .path-card {
+      position: relative;
+      min-height: 405px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      overflow: hidden;
+      padding: 35px;
+      border-radius: 5px;
+    }
+    .path-card-support { background: #E8F3EC; }
+    .path-card-draw { background: #FFF4DC; }
+    .card-label { display: flex; align-items: center; gap: 9px; font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+    .card-number { color: #536c5a; font: 600 12px var(--display); }
+    .card-note { position: relative; margin-top: 12px; color: #465e4d; font-size: 11px; line-height: 1.6; }
+    .path-card h3 { max-width: 360px; margin: 54px 0 14px; font: 600 38px/1.1 var(--display); letter-spacing: -.06em; }
+    .path-card p { max-width: 355px; margin: 0; color: #58645a; font-size: 14px; line-height: 1.75; }
+    .card-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      margin-top: auto;
+      padding-top: 24px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .card-link .circle-arrow {
+      width: 32px;
+      height: 32px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(23,36,29,.28);
+      border-radius: 50%;
+      font-size: 17px;
+      transition: transform .2s, background .2s;
+    }
+    .card-link:hover .circle-arrow { transform: translateX(3px); background: white; }
+    .card-art {
+      position: absolute;
+      right: -17px;
+      top: 77px;
+      width: 160px;
+      height: 160px;
+      opacity: .66;
+      pointer-events: none;
+    }
+    .support-art {
+      border: 1px solid #6c805f;
+      border-radius: 50%;
+      background: repeating-radial-gradient(circle at center, transparent 0 13px, rgba(66,94,58,.28) 14px 15px, transparent 16px 27px);
+    }
+    .support-art::before, .support-art::after {
+      position: absolute;
+      inset: 23px;
+      border: 1px solid rgba(66,94,58,.55);
+      border-radius: 50%;
+      content: "";
+    }
+    .support-art::after { transform: rotate(60deg); border-radius: 0; }
+    .draw-art {
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(173,96,55,.6);
+      border-radius: 50%;
+      color: #a9613d;
+      font: 400 85px/1 var(--display);
+      transform: rotate(-15deg);
+    }
+    .draw-art::after { position: absolute; inset: 17px; border: 1px dashed rgba(173,96,55,.65); border-radius: 50%; content: ""; }
+
+    .how { padding: 100px 0 110px; background: var(--forest); color: white; }
+    .how .eyebrow { color: var(--orange); }
+    .how-head { display: flex; justify-content: space-between; align-items: end; gap: 30px; }
+    .how h2 { max-width: 550px; margin: 18px 0 0; font: 600 clamp(38px, 5vw, 58px)/1.05 var(--display); letter-spacing: -.065em; }
+    .how-head p { max-width: 330px; margin: 0; color: rgba(255,255,255,.62); font-size: 13px; line-height: 1.8; }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-top: 67px; }
+    .step { padding-top: 20px; border-top: 1px solid rgba(255,255,255,.25); }
+    .step-no { color: var(--orange); font: 600 12px var(--display); }
+    .step h3 { margin: 22px 0 10px; font: 600 19px var(--display); letter-spacing: -.03em; }
+    .step p { max-width: 300px; margin: 0; color: rgba(255,255,255,.62); font-size: 13px; line-height: 1.75; }
+
+    .closing { padding: 106px 0; }
+    .closing-panel {
+      position: relative;
+      overflow: hidden;
+      padding: 65px;
+      border-radius: 5px;
+      background: #E7F3EA;
+    }
+    .closing-panel::after {
+      position: absolute;
+      right: -70px;
+      bottom: -240px;
+      width: 430px;
+      height: 430px;
+      border: 1px solid rgba(16,42,67,.25);
+      border-radius: 50%;
+      box-shadow: 0 0 0 28px rgba(16,42,67,.035), 0 0 0 58px rgba(16,42,67,.035), 0 0 0 88px rgba(16,42,67,.035), 0 0 0 118px rgba(16,42,67,.035);
+      content: "";
+    }
+    .closing-panel .eyebrow::before { background: var(--forest); }
+    .closing h2 { position: relative; z-index: 1; max-width: 650px; margin: 18px 0 14px; font: 600 clamp(38px, 5.2vw, 62px)/1.04 var(--display); letter-spacing: -.07em; }
+    .closing p { position: relative; z-index: 1; max-width: 425px; margin: 0; color: #43596B; font-size: 14px; line-height: 1.75; }
+    .closing .button { position: relative; z-index: 1; margin-top: 25px; background: var(--forest); color: white; }
+    .closing .button:hover { background: var(--forest-soft); }
+
+    footer { padding: 32px 0; border-top: 1px solid var(--line); }
+    .footer-row { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .footer-brand { color: var(--forest); }
+    .footer-brand .brand-mark { border-color: var(--forest); color: white; }
+    .footer-copy { color: var(--muted); font-size: 11px; }
+    .footer-links { display: flex; gap: 22px; color: #43596B; font-size: 11px; }
+    .footer-links a:hover { color: var(--forest); text-decoration: underline; }
+
+    @media (max-width: 760px) {
+      .wrap { width: min(100% - 36px, 560px); }
+      .topline { font-size: 10px; }
+      .topline span { display: block; margin: 2px 0 0; }
+      .header { top: 51px; }
+      .nav { height: 72px; }
+      .menu-toggle {
+        width: 42px;
+        height: 42px;
+        display: grid;
+        place-items: center;
+        border: 1px solid rgba(255,255,255,.55);
+        border-radius: 50%;
+        background: transparent;
+        color: white;
+        font-size: 20px;
+        cursor: pointer;
+      }
+      .nav-links {
+        position: absolute;
+        top: 72px;
+        left: 0;
+        right: 0;
+        display: none;
+        align-items: stretch;
+        gap: 0;
+        padding: 10px 18px 18px;
+        background: var(--forest);
+      }
+      .nav-links.is-open { display: flex; flex-direction: column; }
+      .nav-links a { padding: 14px 4px; }
+      .nav-links .nav-cta { margin-top: 8px; text-align: center; }
+      .hero { min-height: 690px; }
+      .hero-content { padding-top: 195px; }
+      .hero h1 { max-width: 540px; font-size: clamp(54px, 12vw, 78px); }
+      .hero-copy { max-width: 410px; font-size: 14px; }
+      .hero-index { display: none; }
+      .hero-art { display: none; }
+      .hero-note { right: 18px; bottom: 28px; font-size: 9px; }
+      .ticker-inner { min-height: 72px; gap: 10px 15px; font-size: 9px; }
+      .intro { padding: 77px 0 72px; }
+      .intro-grid { grid-template-columns: 1fr; gap: 22px; }
+      .intro-copy { font-size: 14px; }
+      .pathways { padding-bottom: 76px; }
+      .section-heading, .how-head { align-items: flex-start; flex-direction: column; gap: 18px; }
+      .section-heading { margin-bottom: 24px; }
+      .section-heading p { max-width: 440px; }
+      .cards { grid-template-columns: 1fr; gap: 14px; }
+      .path-card { min-height: 380px; padding: 27px; }
+      .path-card h3 { margin-top: 58px; font-size: 34px; }
+      .card-art { right: -44px; }
+      .how { padding: 76px 0; }
+      .steps { grid-template-columns: 1fr; gap: 24px; margin-top: 42px; }
+      .step { padding-top: 16px; }
+      .step h3 { margin-top: 16px; }
+      .closing { padding: 70px 0; }
+      .closing-panel { padding: 38px 26px; }
+      .closing-panel::after { right: -230px; }
+      .footer-row { align-items: flex-start; flex-direction: column; }
+      .footer-links { flex-wrap: wrap; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topline">BUILD STUDENTS. BUILD INNOVATION.<span>Build the Country.</span></div>
+  <header class="header">
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="brand" href="#" aria-label="B-SITE home"><span class="brand-mark" aria-hidden="true">B</span>B-SITE</a>
+      <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false">☰</button>
+      <div class="nav-links">
+        <a href="#lottery">B-SITE Lottery</a>
+        <a href="#education">Educational Support</a>
+        <a href="#how">How it works</a>
+        <a href="#support">For supporters</a>
+        <a class="nav-cta" href="#pathways">Find your next step <span class="arrow" aria-hidden="true">↗</span></a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-pattern" aria-hidden="true"></div>
+      <div class="hero-art" aria-hidden="true"><span>B-SITE</span></div>
+      <div class="hero-index" aria-hidden="true">STUDENT OPPORTUNITY · EDUCATIONAL SUPPORT</div>
+      <div class="hero-content wrap">
+          <span class="eyebrow">Build-Student, Innovation, Technology and Country</span>
+          <h1 id="hero-title">Build Students.<br>Build <em>Innovation.</em><br>Build the Country.</h1>
+          <p class="hero-copy">Empowering students through opportunity, technology, and educational support. B-SITE connects students with scholarships, sponsors, donors, and pathways to keep learning.</p>
+        <div class="hero-actions">
+          <a class="button button-lime" href="#education">I’m looking for support <span class="arrow" aria-hidden="true">↗</span></a>
+          <a class="button button-ghost" href="#support">I want to support a student <span class="arrow" aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="hero-note"><span class="note-line"></span>Opportunity · technology · education</div>
+    </section>
+
+    <div class="ticker" aria-label="Opportunities on B-SITE">
+      <div class="ticker-inner">
+        <span>Scholarships</span><span class="ticker-dot" aria-hidden="true"></span>
+        <span>Education support</span><span class="ticker-dot" aria-hidden="true"></span>
+        <span>Student opportunities</span><span class="ticker-dot" aria-hidden="true"></span>
+        <span>Scholarships · Sponsors · Donors</span>
+      </div>
+    </div>
+
+    <section class="intro wrap" aria-labelledby="intro-title">
+      <div class="intro-grid">
+        <div>
+          <span class="eyebrow">A platform built around possibility</span>
+          <h2 id="intro-title">More access.<br><span>More ways forward.</span></h2>
+        </div>
+        <p class="intro-copy">B-SITE (Build-Student, Innovation, Technology and Country) brings students and supporters together. <strong>Find educational support, discover scholarships, or explore ways to sponsor a student's future</strong>—with clear information at every step.</p>
+      </div>
+    </section>
+
+    <section class="pathways wrap" id="pathways" aria-labelledby="pathways-title">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">Two focused services</span>
+          <h2 id="pathways-title">Opportunity, with<br>a clear next step.</h2>
+        </div>
+        <p>Explore the two core services planned for B-SITE: student-focused education support and a proposed lottery opportunity.</p>
+      </div>
+      <div class="cards">
+        <article class="path-card path-card-support" id="education">
+          <div class="card-label"><span class="card-number">01</span> Educational Support</div>
+          <div class="card-art support-art" aria-hidden="true"></div>
+          <h3>Support for<br>your next step.</h3>
+          <p>Explore scholarships and support opportunities, and connect with sponsors, donors, and organizations ready to help students continue their education.</p>
+          <a class="card-link" href="#support">Ways to support students <span class="circle-arrow" aria-hidden="true">↗</span></a>
+        </article>
+        <article class="path-card path-card-draw" id="lottery">
+          <div class="card-label"><span class="card-number">02</span> B-SITE Lottery · In planning</div>
+          <div class="card-art draw-art" aria-hidden="true">✳</div>
+          <h3>A proposed path<br>to opportunity.</h3>
+          <p>A concept for eligible students, designed to be transparent and education-focused. It is not currently accepting entries or payments.</p>
+          <a class="card-link" href="#lottery-notice">Read the important notice <span class="circle-arrow" aria-hidden="true">↗</span></a>
+          <span id="lottery-notice" class="card-note">Any launch depends on legal and regulatory review, confirmed eligibility rules, and published terms. Lottery funds would be accounted for separately from educational donations.</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="how" id="how" aria-labelledby="how-title">
+      <div class="wrap">
+        <div class="how-head">
+          <div>
+            <span class="eyebrow">Designed for clarity</span>
+            <h2 id="how-title">A clearer route<br>to educational support.</h2>
+          </div>
+          <p>B-SITE is designed to make opportunities easier to find and the next step easier to understand for students and supporters.</p>
+        </div>
+        <div class="steps">
+          <article class="step">
+            <span class="step-no">01 / Explore</span>
+            <h3>Find an opportunity</h3>
+            <p>Review educational support, scholarship, and other student opportunity information.</p>
+          </article>
+          <article class="step">
+            <span class="step-no">02 / Connect</span>
+            <h3>Bring students and supporters together</h3>
+            <p>Students can seek support; sponsors and donors can discover ways to contribute.</p>
+          </article>
+          <article class="step">
+            <span class="step-no">03 / Progress</span>
+            <h3>Understand what comes next</h3>
+            <p>Clear requirements and status updates help everyone understand the process.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing wrap" id="support" aria-labelledby="closing-title">
+      <div class="closing-panel">
+        <span class="eyebrow">For sponsors, donors, and organizations</span>
+        <h2 id="closing-title">Help more students take their next step.</h2>
+        <p>Explore how your organization can support students through scholarships, educational assistance, or sponsorship.</p>
+        <a class="button" href="#education">Explore educational support <span class="arrow" aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-row wrap">
+      <a class="brand footer-brand" href="#" aria-label="B-SITE home"><span class="brand-mark" aria-hidden="true">B</span>B-SITE</a>
+      <span class="footer-copy">Proposed platform concept · Lottery service subject to legal review.</span>
+      <div class="footer-links">
+        <a href="#pathways">Opportunities</a>
+        <a href="#how">How it works</a>
+        <a href="#support">For supporters</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const menuButton = document.querySelector(".menu-toggle");
+    const navLinks = document.querySelector(".nav-links");
+
+    menuButton.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("is-open");
+      menuButton.setAttribute("aria-expanded", String(isOpen));
+      menuButton.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
+      menuButton.textContent = isOpen ? "×" : "☰";
+    });
+
+    navLinks.addEventListener("click", (event) => {
+      if (event.target.closest("a")) {
+        navLinks.classList.remove("is-open");
+        menuButton.setAttribute("aria-expanded", "false");
+        menuButton.setAttribute("aria-label", "Open navigation menu");
+        menuButton.textContent = "☰";
+      }
+    });
+  </script>
+</body>
+</html>
